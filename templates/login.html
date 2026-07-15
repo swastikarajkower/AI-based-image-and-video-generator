@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Log in · AI Media Studio{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <p class="eyebrow">Step 01 · Access</p>
+    <h1 class="auth-title">Welcome back</h1>
+    <p class="auth-sub">Log in to generate images, video and audio.</p>
+
+    <form method="POST" novalidate>
+      <div class="mb-3">
+        <label class="form-label">Username or email</label>
+        <input type="text" name="identifier" class="form-control studio-input" required autofocus>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" name="password" class="form-control studio-input" required>
+      </div>
+      <div class="form-check mb-4">
+        <input class="form-check-input" type="checkbox" name="remember" id="remember">
+        <label class="form-check-label text-muted" for="remember">Keep me signed in</label>
+      </div>
+      <button type="submit" class="btn btn-studio w-100">Log in</button>
+    </form>
+
+    <p class="auth-foot">No account yet? <a href="{{ url_for('auth.register') }}">Create one</a></p>
+  </div>
+</div>
+{% endblock %}

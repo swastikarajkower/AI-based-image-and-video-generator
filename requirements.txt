@@ -1,0 +1,9 @@
+Flask==3.0.3
+Flask-SQLAlchemy==3.1.1
+Flask-Login==0.6.3
+Flask-Bcrypt==1.0.1
+python-dotenv==1.0.1
+requests==2.32.3
+Pillow==10.4.0
+gunicorn==22.0.0
+replicate==1.0.4

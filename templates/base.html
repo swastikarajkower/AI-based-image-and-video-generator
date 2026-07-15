@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}AI Media Studio{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav class="navbar navbar-expand">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand brand" href="{{ url_for('main.index') }}">
+        <span class="brand-mark">&#9679;</span> AI Media Studio
+      </a>
+      {% if current_user.is_authenticated %}
+      <div class="d-flex align-items-center gap-3">
+        <span class="nav-username">{{ current_user.username }}</span>
+        <a href="{{ url_for('auth.logout') }}" class="btn btn-sm btn-outline-logout">Log out</a>
+      </div>
+      {% endif %}
+    </div>
+  </nav>
+
+  <main class="app-main">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="container-fluid px-4 pt-3">
+          {% for category, message in messages %}
+            <div class="alert flash-{{ category }} py-2 px-3 mb-2" role="alert">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

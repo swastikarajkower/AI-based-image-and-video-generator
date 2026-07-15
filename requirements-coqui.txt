@@ -1,0 +1,9 @@
+# Optional - only needed if you set USE_COQUI_TTS=true in .env
+# This pulls in PyTorch and model weights (multi-GB download, first run
+# also downloads the model itself). Install separately from the main
+# requirements so people who don't want local TTS aren't forced into it:
+#
+#   pip install -r requirements-coqui.txt
+#
+coqui-tts==0.24.2
+soundfile==0.12.1

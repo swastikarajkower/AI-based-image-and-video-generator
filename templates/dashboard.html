@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Studio · AI Media Studio{% endblock %}
+{% block content %}
+<div class="container-fluid px-4 pb-5">
+
+  <div class="row g-4 mt-1">
+    <!-- Composer -->
+    <div class="col-lg-5">
+      <div class="panel">
+        <p class="eyebrow">Compose</p>
+        <h2 class="panel-title">Describe what to generate</h2>
+
+        <form id="generate-form">
+          <textarea id="prompt-input" class="form-control studio-input prompt-area" rows="5"
+            maxlength="1000" placeholder="A lighthouse on a cliff at dusk, storm clouds gathering, cinematic light..."
+            required></textarea>
+          <div class="d-flex justify-content-between field-hint mb-3">
+            <span>Be specific: subject, style, mood, lighting.</span>
+            <span id="char-count">0 / 1000</span>
+          </div>
+
+          <p class="mini-label">Media type</p>
+          <div class="type-picker mb-4" id="type-picker">
+            <button type="button" class="type-pill active" data-type="image">
+              <span class="type-icon">&#9679;</span> Image
+            </button>
+            <button type="button" class="type-pill" data-type="video">
+              <span class="type-icon">&#9654;</span> Video
+            </button>
+            <button type="button" class="type-pill" data-type="audio">
+              <span class="type-icon">&#9834;</span> Audio
+            </button>
+          </div>
+
+          <button type="submit" id="generate-btn" class="btn btn-studio w-100">
+            Generate
+          </button>
+        </form>
+
+        <!-- Pipeline tracker -->
+        <div class="tracker mt-4" id="tracker">
+          <div class="tracker-step" data-step="prompt">
+            <span class="tracker-dot"></span> Prompt
+          </div>
+          <div class="tracker-line"></div>
+          <div class="tracker-step" data-step="call">
+            <span class="tracker-dot"></span> API call
+          </div>
+          <div class="tracker-line"></div>
+          <div class="tracker-step" data-step="generate">
+            <span class="tracker-dot"></span> Generate
+          </div>
+          <div class="tracker-line"></div>
+          <div class="tracker-step" data-step="ready">
+            <span class="tracker-dot"></span> Ready
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Preview -->
+    <div class="col-lg-7">
+      <div class="panel preview-panel">
+        <p class="eyebrow">Preview</p>
+        <h2 class="panel-title">Latest generation</h2>
+
+        <div id="preview-empty" class="preview-empty">
+          Your generated media will appear here.
+        </div>
+
+        <div id="preview-content" class="preview-content d-none">
+          <div id="preview-media"></div>
+          <div class="preview-meta">
+            <p id="preview-prompt" class="preview-prompt"></p>
+            <div class="d-flex align-items-center gap-2">
+              <span id="preview-provider" class="badge-provider"></span>
+              <a id="preview-download" href="#" class="btn btn-sm btn-studio-outline">Download</a>
+            </div>
+          </div>
+        </div>
+
+        <div id="preview-error" class="alert flash-danger d-none mt-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- History -->
+  <div class="panel mt-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div>
+        <p class="eyebrow">Library</p>
+        <h2 class="panel-title mb-0">Your history</h2>
+      </div>
+      <div class="history-filter" id="history-filter">
+        <button class="filter-pill active" data-filter="all">All</button>
+        <button class="filter-pill" data-filter="image">Image</button>
+        <button class="filter-pill" data-filter="video">Video</button>
+        <button class="filter-pill" data-filter="audio">Audio</button>
+      </div>
+    </div>
+
+    <div id="history-empty" class="preview-empty mt-3 d-none">
+      Nothing generated yet — your first result will be saved here automatically.
+    </div>
+    <div id="history-grid" class="history-grid mt-3"></div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endblock %}

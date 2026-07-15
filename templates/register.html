@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Create account · AI Media Studio{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <p class="eyebrow">Step 01 · Access</p>
+    <h1 class="auth-title">Create your account</h1>
+    <p class="auth-sub">One account, three kinds of media.</p>
+
+    <form method="POST" novalidate>
+      <div class="mb-3">
+        <label class="form-label">Username</label>
+        <input type="text" name="username" class="form-control studio-input" value="{{ username or '' }}" required>
+        <div class="field-hint">3-30 characters, letters/numbers/underscore</div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" name="email" class="form-control studio-input" value="{{ email or '' }}" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" name="password" class="form-control studio-input" required>
+        <div class="field-hint">At least 8 characters</div>
+      </div>
+      <div class="mb-4">
+        <label class="form-label">Confirm password</label>
+        <input type="password" name="confirm_password" class="form-control studio-input" required>
+      </div>
+      <button type="submit" class="btn btn-studio w-100">Create account</button>
+    </form>
+
+    <p class="auth-foot">Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+  </div>
+</div>
+{% endblock %}
